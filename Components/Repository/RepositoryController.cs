@@ -100,13 +100,15 @@ namespace DotNetNuke.Modules.Repository
 
                 var searchDoc = new SearchDocument
                 {
-                    UniqueKey = moduleInfo.ModuleID.ToString(),
+                    UniqueKey = "Repository_" + repObject.ItemId.ToString(),
+                    QueryString = "id=" + repObject.ItemId,
                     PortalId = moduleInfo.PortalID,
                     Title = moduleInfo.ModuleTitle + " - " + repObject.Name,
                     Description = HtmlUtils.Shorten(HtmlUtils.Clean(System.Web.HttpUtility.HtmlDecode(repObject.Description), false), 100, "..."),
                     Body = repObject.Description,
-                    ModifiedTimeUtc = repObject.UpdatedDate
+                    ModifiedTimeUtc = repObject.UpdatedDate.ToUniversalTime()
                 };
+
                 searchDocuments.Add(searchDoc);
             }
             return searchDocuments;
